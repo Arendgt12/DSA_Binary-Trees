@@ -18,6 +18,8 @@ void inorder(BinaryTreeNode* root);
 void preorder(BinaryTreeNode* root); 
 void postorder(BinaryTreeNode* root);
 void levelorder(BinaryTreeNode* root);
+void freeTree(BinaryTreeNode* root);
+
 
 int main() {
 
@@ -71,4 +73,12 @@ void levelorder(BinaryTreeNode* root) {
       // Enqueue right child if it exists
         if (current->right) { q.push(current->right);}
     }
+}
+
+void freeTree(BinaryTreeNode* root) {
+    if (!root) return;
+    
+    freeTree(root->left);
+    freeTree(root->right);
+    delete root;
 }
